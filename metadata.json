@@ -1,0 +1,6 @@
+{
+  "name": "AeroPulse — Drone Low Poly 3D",
+  "description": "Jogo 3D Low Poly autocontido de pilotagem de drone em uma ilha alpina ensolarada com circuito de 18 arcos, câmeras 3ª Pessoa e FPV, áudio procedural e suporte completo a Gamepad.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

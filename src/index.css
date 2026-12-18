@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Chakra Petch", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #09090b;
+    font-family: var(--font-sans);
+  }
+}
+
+/* Custom sleek range slider for dark HUD settings */
+input[type="range"].aero-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+}
+
+input[type="range"].aero-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: #a855f7;
+  border: 2px solid #f5f3ff;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+input[type="range"].aero-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  background: #c084fc;
+}
+
+input[type="range"].aero-slider:focus-visible::-webkit-slider-thumb {
+  background: #f59e0b;
+  border-color: #ffffff;
+}
+
+input[type="range"].aero-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: #a855f7;
+  border: 2px solid #f5f3ff;
+  cursor: pointer;
+}
+
+@keyframes hudPopupFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.92);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, 0px) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(-50%, -14px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -26px) scale(0.96);
+  }
+}
+
+.hud-popup-anim {
+  animation: hudPopupFloat 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes collisionFlash {
+  0% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.collision-flash-anim {
+  animation: collisionFlash 0.38s ease-out forwards;
+}
